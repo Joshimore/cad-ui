@@ -1,40 +1,52 @@
 # CAD UI — Command & Agent Dashboard
 
-**Что это:** локальная веб-панель над рабочей папкой команды. Дерево файлов и markdown-вьюер вместо Obsidian, недавние и избранное, реестр агентов и навыков Claude Code, запуск Claude одной кнопкой. Репозиторий — **изолированная среда**: это одновременно и инструмент, и рабочее пространство — клонировал, запустил, работаешь внутри.
+CAD UI is a local web dashboard for browsing project files, searching Markdown documents, tracking deadlines, and finding the Claude Code agents and skills configured in a workspace.
 
-**Приватность:** всё строго локально. Сервер слушает только `127.0.0.1`, никаких API-ключей, внешних вызовов, CDN и облаков. Единственное исключение — опциональный навык Discord-статусов: он шлёт вебхуки из **терминала** (если ты его настроишь), сам веб-сервер наружу не ходит. Личные настройки в git не попадают.
+![CAD UI search for inventory, showing two matching Markdown documents](../../../../programming/2026-12-04_portfolio/cad-ui-search-en.jpg)
 
-**Версия:** `v0.1.0` — базовый функционал готов.
+*English interface preview with sample documents. SQLite FTS5 finds two matches for `inventory` and highlights the matching text.*
 
-> 🚀 **Склонировал репозиторий?** Открой **[`INSTRUCTION.md`](INSTRUCTION.md)** — пошаговая настройка среды на твоём компьютере. При первом запуске UI сам покажет подсказку с этими шагами.
+## Getting started
 
----
+Install Python 3.11 or later with `pip`. Clone the repository and open its directory.
 
-## Разделы интерфейса
+```sh
+git clone https://github.com/Joshimore/cad-ui.git
+cd cad-ui
+```
 
-- **Центр управления** — состояние пространства: счётчики, недавние изменения.
-- **Документы** — дерево файлов + markdown-вьюер (таблицы, код, относительные ссылки, картинки).
-- **Поиск** — полнотекстовый (SQLite FTS5) с автотегами и фильтрами.
-- **Недавние / Избранное** — последние изменённые и закреплённые (★) файлы.
-- **Проекты** — проекты и задачи в `Working directory/`: дедлайны, статусы, цвета; календарь-таймлайн дедлайнов на дашборде. Со страницы проекта его можно отправить «В архив» (папка остаётся в `_archive/`) или «Удалить навсегда» (двойное подтверждение, стирает с диска).
-- **Граф** — граф связей: документы, агенты, навыки; рёбра по ссылкам, `[[wiki]]` и agent↔skill.
-- **Реестр: Агенты / Навыки** — появляется автоматически, когда в `.claude/agents/` или `.claude/skills/` есть файлы. Агент — `.claude/agents/<имя>.md` (frontmatter: `name`, `description`, `tools`); навык — `.claude/skills/<имя>/SKILL.md` (frontmatter: `name`, `description`).
+### Windows
 
-В репозитории есть агент `cvd-docs` для брендированных документов. Открой Claude Code в этой папке (или нажми `>_ Claude`) — он поможет настроить систему под себя и завести собственных агентов (см. `CLAUDE.md`).
+```powershell
+.\start.bat
+```
 
-## Возможности (v0.1.0)
+The launcher creates a virtual environment and installs the dependencies on the first run.
 
-Базовый функционал готов:
+### macOS and Linux
 
-- **Документы** — дерево + markdown-вьюер (GFM: таблицы, код, картинки, относительные ссылки).
-- **Поиск** — полнотекстовый (SQLite FTS5), автотеги, фильтры.
-- **Недавние / Избранное**.
-- **Проекты и задачи** — `Working directory/`: проекты, задачи, дедлайны, статусы, цвета; календарь-таймлайн на дашборде.
-- **База знаний** — карточки с уровнем доверия L0–L5 и версией ПО + анти-паттерны; фильтр по уровням.
-- **Реестр** — авто-детект агентов и навыков Claude Code.
-- **Брендированные документы** — агент `cvd-docs` + скиллы `pdf/docx/pptx/xlsx`, запуск из терминала (`>_ Claude`); шрифты бренда — в репозитории.
-- **Discord-статусы** — навык `/status`: русские статусы дня и присутствия, «Трек» по задачам, брендированные PDF-отчёты в каналы проектов. Отправка из терминала после подтверждения (сервер наружу не ходит); опц. авто-расписание на Windows. Настройка — `.claude/skills/status/SETUP.md`.
-- **Граф связей** — узлы: документы/агенты/навыки; рёбра: ссылки, `[[wiki]]`, agent↔skill; force-раскладка на vanilla SVG.
-- **Claude Launch** — `>_ Claude` открывает терминал с Claude в корне пространства.
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run_ui.py
+```
 
-**Всё базовое готово.** Дальше по плану — CVD-сессии (таблица над `sessions/LOG.md` + просмотр отчётов).
+Open [http://127.0.0.1:8145](http://127.0.0.1:8145). The repository folder is the default workspace. To open another folder, pass its path as the first argument to `run_ui.py`. Use `--port` for an alternate port or `--no-browser` to start without opening a browser.
+
+For workspace configuration and first-run setup, see [the detailed setup guide](INSTRUCTION.md) in Russian.
+
+## Features
+
+- **Dashboard and projects.** See workspace counts, recently updated files, and upcoming deadlines. Projects in `Working directory/` have tasks, due dates, statuses, and colors. Archiving moves a project into `_archive/`. Permanent deletion requires two confirmations.
+- **Documents and search.** Browse the file tree, preview Markdown with tables, code, images, and relative links, and search with SQLite FTS5. Narrow results with tags and filters. Reopen recently edited files or save them to Favorites.
+- **Knowledge base.** Browse notes with software versions and confidence levels from L0 to L5, and filter by confidence level.
+- **Graph.** Explore links between documents, agents, and skills. The graph follows Markdown links, wiki links, and agent-to-skill references.
+- **Claude Code tools.** The registry discovers agents in `.claude/agents/` and skills in `.claude/skills/`. The `cvd-docs` agent and document skills provide templates for PDF, Word, PowerPoint, and Excel files. The Windows `>_ Claude` button opens a terminal in the workspace when Claude Code is installed. See [the Claude Code guide](CLAUDE.md) for configuration.
+
+## Local operation
+
+The dashboard listens on `127.0.0.1`. Browsing and searching use a local workspace and require no cloud account or API key. The optional [Discord status skill](.claude/skills/status/SETUP.md) can post status updates and task reports through a webhook when configured and run from the terminal.
+
+## Project status
+
+`v0.1.0` covers the core workspace, search, project tracking, knowledge base, graph, and Claude Code registry. A session log and report viewer are planned.
