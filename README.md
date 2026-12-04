@@ -2,8 +2,6 @@
 
 CAD UI is a local web dashboard for browsing project files, searching Markdown documents, tracking deadlines, and finding the Claude Code agents and skills configured in a workspace.
 
-![CAD UI search for inventory, showing two matching Markdown documents](../../../../programming/2026-12-04_portfolio/cad-ui-search-en.jpg)
-
 *English interface preview with sample documents. SQLite FTS5 finds two matches for `inventory` and highlights the matching text.*
 
 ## Getting started
@@ -42,6 +40,8 @@ For workspace configuration and first-run setup, see [the detailed setup guide](
 - **Knowledge base.** Browse notes with software versions and confidence levels from L0 to L5, and filter by confidence level.
 - **Graph.** Explore links between documents, agents, and skills. The graph follows Markdown links, wiki links, and agent-to-skill references.
 - **Claude Code tools.** The registry discovers agents in `.claude/agents/` and skills in `.claude/skills/`. The `cvd-docs` agent and document skills provide templates for PDF, Word, PowerPoint, and Excel files. The Windows `>_ Claude` button opens a terminal in the workspace when Claude Code is installed. See [the Claude Code guide](CLAUDE.md) for configuration.
+
+<img width="1280" height="432" alt="cad-ui-search-en" src="https://github.com/user-attachments/assets/6c23b0ef-c500-4013-81ac-5353f84d1acb" />
 
 ## Local operation
 
