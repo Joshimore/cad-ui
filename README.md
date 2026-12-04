@@ -4,6 +4,8 @@ CAD UI is a local web dashboard for browsing project files, searching Markdown d
 
 *English interface preview with sample documents. SQLite FTS5 finds two matches for `inventory` and highlights the matching text.*
 
+<img width="1280" height="632" alt="cad-ui-home-en" src="https://github.com/user-attachments/assets/166bc29c-d505-4489-ae51-94548165b713" />
+
 ## Getting started
 
 Install Python 3.11 or later with `pip`. Clone the repository and open its directory.
